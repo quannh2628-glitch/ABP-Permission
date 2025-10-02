@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>Volo.Abp.Identity.Pro.Domain</AssemblyName>
+    <PackageId>Volo.Abp.Identity.Pro.Domain</PackageId>
+    <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <RootNamespace />
+    <Version>9.3.4</Version>
+    <CopyLocalLockFileAssemblies>True</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="IdentityModel" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.5" />
+    <ProjectReference Include="..\Volo.Abp.Identity.Pro.Domain.Shared\Volo.Abp.Identity.Pro.Domain.Shared.csproj" />
+    <PackageReference Include="Volo.Abp.Ldap" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Caching" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Gdpr.Abstractions" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Abstractions" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Identity.Domain" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Commercial.Core" Version="9.3.4" />
+  </ItemGroup>
+</Project>

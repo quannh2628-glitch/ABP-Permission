@@ -1,0 +1,25 @@
+{
+  "production": true,
+  "application": {
+    "baseUrl":"http://localhost:4200",
+    "name": "AbpPermission",
+    "logoUrl": ""
+  },
+  "oAuthConfig": {
+    "issuer": "https://localhost:44363/",
+    "redirectUri": "http://localhost:4200",
+    "clientId": "AbpPermission_App",
+    "responseType": "code",
+    "scope": "offline_access openid profile email phone AbpPermission"
+  },
+  "apis": {
+    "default": {
+      "url": "https://localhost:44363",
+      "rootNamespace": "AbpPermission"
+    },
+    "AbpAccountPublic": {
+      "url": "https://localhost:44363",
+      "rootNamespace": "AbpAccountPublic"
+    }
+  }
+}

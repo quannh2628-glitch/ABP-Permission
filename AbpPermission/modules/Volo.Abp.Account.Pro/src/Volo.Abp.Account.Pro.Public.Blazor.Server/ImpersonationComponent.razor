@@ -1,0 +1,13 @@
+﻿@using Blazorise
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.Account.Localization
+@inject IStringLocalizer<AccountResource> L
+<form method="post" action="Account/BackToImpersonator" class="d-flex align-items-center justify-content-center">
+    <Tooltip Text="@L["BackToImpersonator"]" Placement="TooltipPlacement.Left">
+        <a href="javascript:void(0)" onclick="this.closest('form').submit();" class="lpx-menu-item-link nav-link">
+            <span class="lpx-menu-item-icon">
+                <i class="lpx-icon fas fa-undo"></i>
+            </span>
+        </a>
+    </Tooltip>
+</form>

@@ -1,0 +1,45 @@
+{
+	"packages":[
+		{
+			"name": "@volo/abp.ng.openiddictpro",
+			"appRoutingModuleConfiguration":{
+				"routes":[
+					"{ path: 'openiddict', loadChildren: () => import('@volo/abp.ng.openiddictpro').then(c => c.createRoutes()), }"
+				]
+			},
+			"appModuleConfiguration":{
+				"imports":[
+					{
+						"names":[
+							"provideOpeniddictproConfig"
+						],
+						"namespace": "@volo/abp.ng.openiddictpro/config"
+					}
+				],
+				"providerNames":[
+					"provideOpeniddictproConfig()"
+				]
+			},
+			"tsJsonPathRecordConfigurations":[
+				{
+					"name": "@volo/abp.ng.openiddictpro",
+					"paths": [
+						"angular/projects/openiddictpro/src/public-api.ts"
+					]
+				},
+				{
+					"name": "@volo/abp.ng.openiddictpro/config",
+					"paths": [
+						"angular/projects/openiddictpro/config/src/public-api.ts"
+					]
+				},
+				{
+					"name": "@volo/abp.ng.openiddictpro/proxy",
+					"paths": [
+						"angular/projects/openiddictpro/proxy/src/public-api.ts"
+					]
+				}
+			]
+		}
+	]
+}

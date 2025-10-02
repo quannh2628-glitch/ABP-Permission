@@ -1,0 +1,51 @@
+@if (identityUserProfileForm) {
+  <form
+    id="identityUserProfileForm"
+    [formGroup]="identityUserProfileForm"
+    (ngSubmit)="submit()"
+    validateOnSubmit
+  >
+    <h4>{{ 'AbpIdentity::UserSettings' | abpLocalization }}</h4>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="User_IsEmailUpdateEnabled"
+        name="User.IsEmailUpdateEnabled"
+        class="form-check-input"
+        formControlName="isEmailUpdateEnabled"
+      /><label class="form-check-label" for="User_IsEmailUpdateEnabled">{{
+        'AbpIdentity::DisplayName:Abp.Identity.User.IsEmailUpdateEnabled' | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.User.IsEmailUpdateEnabled' | abpLocalization
+      }}</small>
+    </div>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="User_IsUserNameUpdateEnabled"
+        name="User.IsUserNameUpdateEnabled"
+        class="form-check-input"
+        formControlName="isUserNameUpdateEnabled"
+      /><label class="form-check-label" for="User_IsUserNameUpdateEnabled">{{
+        'AbpIdentity::DisplayName:Abp.Identity.User.IsUserNameUpdateEnabled' | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.User.IsUserNameUpdateEnabled' | abpLocalization
+      }}</small>
+    </div>
+    <hr />
+    <div>
+      <abp-button
+        iconClass="fa fa-save"
+        [loading]="loading"
+        buttonType="submit"
+        [disabled]="form?.invalid"
+      >
+        {{ 'AbpUi::Save' | abpLocalization }}
+      </abp-button>
+    </div>
+  </form>
+}

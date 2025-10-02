@@ -1,0 +1,45 @@
+{
+	"packages":[
+		{
+			"name": "@volo/abp.ng.identity",
+			"appRoutingModuleConfiguration":{
+				"routes":[
+					"{ path: 'identity', loadChildren: () => import('@volo/abp.ng.identity').then(c => c.createRoutes()),}"
+				]
+			},
+			"appModuleConfiguration":{
+				"imports":[
+					{
+						"names":[
+							"provideIdentityConfig"
+						],
+						"namespace": "@volo/abp.ng.identity/config"
+					}
+				],
+				"providerNames":[
+					"provideIdentityConfig()"
+				]
+			},
+			"tsJsonPathRecordConfigurations":[
+				{
+					"name": "@volo/abp.ng.identity",
+					"paths": [
+						"angular/projects/identity/src/public-api.ts"
+					]
+				},
+				{
+					"name": "@volo/abp.ng.identity/config",
+					"paths": [
+						"angular/projects/identity/config/src/public-api.ts"
+					]
+				},
+				{
+					"name": "@volo/abp.ng.identity/proxy",
+					"paths": [
+						"angular/projects/identity/proxy/src/public-api.ts"
+					]
+				}
+			]
+		}
+	]
+}

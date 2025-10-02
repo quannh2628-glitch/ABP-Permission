@@ -1,0 +1,4 @@
+image:
+  repository: "abppermission/angular"
+  tag: "latest"
+  pullPolicy: IfNotPresent

@@ -1,0 +1,11 @@
+{
+  "metadata": {},
+  "applications": {
+    "Volo.Abp.Identity.Pro.DemoApp": {
+      "type": "dotnet-project",
+      "path": "Volo.Abp.Identity.Pro.DemoApp.csproj",
+      "launchUrl": "https://localhost:54195",
+      "kubernetesService": null
+    }
+  }
+}

@@ -1,0 +1,400 @@
+﻿@using Microsoft.Extensions.Localization
+@using Volo.Abp.Identity.Localization
+@using Volo.Abp.BlazoriseUI.Components
+@using Volo.Abp.AspNetCore.Components
+@inherits AbpComponentBase
+@inject AbpBlazorMessageLocalizerHelper<IdentityResource> LH
+@inject IStringLocalizerFactory LocalizerFactory
+
+@if (Settings?.AccountSettings != null)
+{
+    <Row>
+        <Column>
+            <Tabs @bind-SelectedTab="@SelectedTab">
+                <Items>
+                    <Tab Name="AccountSettingsGeneral">
+                        @L["AccountSettingsGeneral"]
+                    </Tab>
+                    @if (Settings.AccountTwoFactorSettings != null)
+                    {
+                        <Tab Name="AccountTwoFactorSettings">
+                            @L["AccountSettingsTwoFactor"]
+                        </Tab>
+                    }
+                    @if (ShouldShowCaptchaSettings())
+                    {
+                        <Tab Name="AccountCaptchaSettings">
+                            @L["Captcha"]
+                        </Tab>
+                    }
+                    @if (ShouldShowExternalProviderSettings())
+                    {
+                        <Tab Name="AccountExternalProviderSettings">
+                            @L["AccountExternalProviderSettings"]
+                        </Tab>
+                    }
+                    @if (Settings.AccountIdleSettings != null)
+                    {
+                        <Tab Name="IdleSessionTimeout">
+                            @L["IdleSessionTimeout"]
+                        </Tab>
+                    }
+                </Items>
+                <Content>
+                    <TabPanel Name="AccountSettingsGeneral">
+                        <Form id="AccountSettingEditForm">
+                            <Field>
+                                <Check TValue="bool" @bind-Checked="@Settings.AccountSettings.IsSelfRegistrationEnabled">
+                                    @L["DisplayName:IsSelfRegistrationEnabled"]
+                                </Check>
+                            </Field>
+                            <Field>
+                                <Check TValue="bool" @bind-Checked="@Settings.AccountSettings.EnableLocalLogin">
+                                    @L["DisplayName:EnableLocalLogin"]
+                                    <br /><FieldHelp>@L["Description:EnableLocalLogin"]</FieldHelp>
+                                </Check>
+                            </Field>
+                            <Field>
+                                <Check TValue="bool" @bind-Checked="@Settings.AccountSettings.PreventEmailEnumeration">
+                                    @L["DisplayName:PreventEmailEnumeration"]
+                                    <br /><FieldHelp>@L["Description:PreventEmailEnumeration"]</FieldHelp>
+                                </Check>
+                            </Field>
+                            <hr class="my-4" />
+                            <Field>
+                                <SubmitButton Form="AccountSettingEditForm" Clicked="@UpdateAccountSettings" />
+                            </Field>
+                        </Form>
+                    </TabPanel>
+                    @if (Settings.AccountTwoFactorSettings != null)
+                    {
+                        <TabPanel Name="AccountTwoFactorSettings">
+                            <Form id="AccountTwoFactorSettingsEditForm">
+                                <Field>
+                                    <FieldLabel>@IdentityLocalizer["DisplayName:Abp.Identity.TwoFactorBehaviour"]</FieldLabel>
+                                    <Select TValue="Identity.Features.IdentityProTwoFactorBehaviour" @bind-SelectedValue="@Settings.AccountTwoFactorSettings.TwoFactorBehaviour">
+                                        <SelectItem Value="@Identity.Features.IdentityProTwoFactorBehaviour.Disabled">Disabled</SelectItem>
+                                        <SelectItem Value="@Identity.Features.IdentityProTwoFactorBehaviour.Optional">Optional</SelectItem>
+                                        <SelectItem Value="@Identity.Features.IdentityProTwoFactorBehaviour.Forced">Forced</SelectItem>
+                                    </Select>
+                                </Field>
+                                <Field>
+                                    <Check TValue="bool" @bind-Checked="@Settings.AccountTwoFactorSettings.UsersCanChange">
+                                        @IdentityLocalizer["DisplayName:Abp.Identity.UsersCanChange"]
+                                    </Check>
+                                </Field>
+                                <Field>
+                                    <Check TValue="bool" @bind-Checked="@Settings.AccountTwoFactorSettings.IsRememberBrowserEnabled">
+                                        @L["DisplayName:IsRememberBrowserEnabled"]
+                                    </Check>
+                                </Field>
+
+                                <hr class="my-4" />
+
+                                <Field>
+                                    <SubmitButton Form="AccountTwoFactorSettingsEditForm" Clicked="@UpdateTwoFactorSettings" />
+                                </Field>
+                            </Form>
+                        </TabPanel>
+                    }
+                    @if (ShouldShowCaptchaSettings())
+                    {
+                        <TabPanel Name="AccountCaptchaSettings">
+                            <Form id="AccountCaptchaSettingsEditForm">
+                                <div class="row g-0 mb-3">
+                                    <div class="col-2">
+                                        <img src="_content/Volo.Abp.Account.Pro.Admin.Blazor/images/recaptcha.png" class="img-fluid" style="max-width: 85%;">
+                                    </div>
+                                    <div class="col-8 ms-2 ">
+                                        <h2>@L["GoogleCaptcha"]</h2>
+                                        <p class="text-muted ">@L["GoogleCaptchaDescription"]</p>
+                                    </div>
+                                </div>
+                                <Validations @ref="@AccountCaptchaSettingsValidations" Model="@Settings.AccountRecaptchaSettings" ValidateOnLoad="false">
+                                    @if (!CurrentTenant.IsAvailable)
+                                    {
+                                        <Validation MessageLocalizer="@LH.Localize">
+                                            <Field>
+                                                <FieldLabel>@L["DisplayName:VerificationUrl"]</FieldLabel>
+                                                <TextEdit @bind-Text="@Settings.AccountRecaptchaSettings.VerifyBaseUrl">
+                                                    <ChildContent>
+                                                        <FieldHelp>@L["Description:VerificationUrl"]</FieldHelp>
+                                                    </ChildContent>
+                                                    <Feedback>
+                                                        <ValidationError/>
+                                                    </Feedback>
+                                                </TextEdit>
+                                            </Field>
+                                        </Validation>
+                                    }
+                                    <Validation MessageLocalizer="@LH.Localize">
+                                        <Field>
+                                            <FieldLabel>@L["DisplayName:Version"]</FieldLabel>
+                                            <NumericEdit TValue="int" Min="2" Max="3" Step="1" @bind-Value="@Settings.AccountRecaptchaSettings.Version">
+                                                <ChildContent>
+                                                    <FieldHelp>@L["Description:Version"]</FieldHelp>
+                                                </ChildContent>
+                                                <Feedback>
+                                                    <ValidationError/>
+                                                </Feedback>
+                                            </NumericEdit>
+                                        </Field>
+                                    </Validation>
+                                    <Validation MessageLocalizer="@LH.Localize">
+                                        <Field>
+                                            <FieldLabel>@L["DisplayName:SiteKey"]</FieldLabel>
+                                            <TextEdit @bind-Text="@Settings.AccountRecaptchaSettings.SiteKey">
+                                                <ChildContent>
+                                                    <FieldHelp>@L["Description:SiteKey"]</FieldHelp>
+                                                </ChildContent>
+                                                <Feedback>
+                                                    <ValidationError/>
+                                                </Feedback>
+                                            </TextEdit>
+                                        </Field>
+                                    </Validation>
+                                    <Validation MessageLocalizer="@LH.Localize">
+                                        <Field>
+                                            <FieldLabel>@L["DisplayName:SiteSecret"]</FieldLabel>
+                                            <TextEdit @bind-Text="@Settings.AccountRecaptchaSettings.SiteSecret">
+                                                <ChildContent>
+                                                    <FieldHelp>@L["Description:SiteSecret"]</FieldHelp>
+                                                </ChildContent>
+                                                <Feedback>
+                                                    <ValidationError/>
+                                                </Feedback>
+                                            </TextEdit>
+                                        </Field>
+                                    </Validation>
+                                    <Validation MessageLocalizer="@LH.Localize">
+                                        <Field>
+                                            <FieldLabel>@L["DisplayName:Score"]</FieldLabel>
+                                            <NumericEdit TValue="double" Min="0" Max="1" Step=".1m" @bind-Value="@Settings.AccountRecaptchaSettings.Score">
+                                                <ChildContent>
+                                                    <FieldHelp>@L["Description:Score"]</FieldHelp>
+                                                </ChildContent>
+                                                <Feedback>
+                                                    <ValidationError/>
+                                                </Feedback>
+                                            </NumericEdit>
+                                        </Field>
+                                    </Validation>
+
+                                    @if (!CurrentTenant.IsAvailable)
+                                    {
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <Field>
+                                                    <Check TValue="bool" @bind-Checked="@Settings.AccountRecaptchaSettings.UseCaptchaOnLogin">
+                                                        @L["DisplayName:UseCaptchaOnLogin"]
+                                                    </Check>
+                                                </Field>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <Field>
+                                                    <Check TValue="bool" @bind-Checked="@Settings.AccountRecaptchaSettings.UseCaptchaOnRegistration">
+                                                        @L["DisplayName:UseCaptchaOnRegistration"]
+                                                    </Check>
+                                                </Field>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <hr class="my-4"/>
+
+                                    <Field>
+                                        <SubmitButton Form="AccountCaptchaSettingsEditForm" Clicked="@UpdateCaptchaSettings"/>
+                                    </Field>
+                                </Validations>
+                            </Form>
+                        </TabPanel>
+                    }
+                    @if (ShouldShowExternalProviderSettings())
+                    {
+                        <TabPanel Name="AccountExternalProviderSettings">
+                            <Form id="AccountExternalProviderSettingsEditForm">
+                                @{
+                                    var defaultLocalizer = LocalizerFactory.CreateDefaultOrNull();
+                                }
+
+                                <h4>@L["SocialAccountSecurity"].Value</h4>
+                                <Field>
+                                    <Check TValue="bool" @bind-Checked="@Settings.AccountExternalProviderSettings.VerifyPasswordDuringExternalLogin">
+                                        @L["DisplayName:VerifyPasswordDuringExternalLogin"]
+                                        <br /><FieldHelp>@L["Description:VerifyPasswordDuringExternalLogin"]</FieldHelp>
+                                    </Check>
+                                </Field>
+
+                                @if (CurrentTenant.IsAvailable)
+                                {
+                                    foreach (var provider in Settings.AccountExternalProviderSettings.ExternalProviders.Where(setting => setting.EnabledForTenantUser))
+                                    {
+                                        <Heading Size="HeadingSize.Is4">
+                                            @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}", provider.Name)
+                                        </Heading>
+
+                                        <Field>
+                                            <Check TValue="bool" @bind-Checked="@provider.Enabled">
+                                                @L["ExternalProviderEnabled"]
+                                            </Check>
+                                        </Field>
+                                        if (provider.Enabled)
+                                        {
+                                            <Field>
+                                                <Check TValue="bool" Checked="@ExternalProviderUseCustomSettings[provider.Name]" CheckedChanged="(b) => OnExternalProviderUseCustomSettingsChanged(provider, b)">
+                                                    @L["ExternalProviderOverrideHostValue"]
+                                                </Check>
+                                            </Field>
+
+                                            if (ExternalProviderUseCustomSettings[provider.Name])
+                                            {
+                                                foreach (var property in provider.Properties)
+                                                {
+                                                    <Field>
+                                                        <FieldLabel>
+                                                            @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}:{property.Name}", property.Name)
+                                                        </FieldLabel>
+                                                        <TextEdit @bind-Text="@property.Value" />
+                                                    </Field>
+                                                }
+
+                                                foreach (var property in provider.SecretProperties)
+                                                {
+                                                    <Field>
+                                                        <FieldLabel>
+                                                            @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}:{property.Name}", property.Name)
+                                                        </FieldLabel>
+                                                        <TextEdit Placeholder="@L["EnterAValueToUpdateSecret"]" Role="TextRole.Password" @bind-Text="@property.Value" />
+                                                    </Field>
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    foreach (var provider in Settings.AccountExternalProviderSettings.ExternalProviders)
+                                    {
+                                        <Heading Size="HeadingSize.Is4">
+                                            @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}", provider.Name)
+                                        </Heading>
+
+                                        <Field>
+                                            <Check TValue="bool" @bind-Checked="@provider.Enabled">
+                                                @L["ExternalProviderEnabledForHost"]
+                                                <br /><FieldHelp>@L["ExternalProviderEnabledForHostExplanation"]</FieldHelp>
+                                            </Check>
+                                        </Field>
+
+                                        <Field>
+                                            <Check TValue="bool" @bind-Checked="@provider.EnabledForTenantUser">
+                                                @L["ExternalProviderEnabledForTenant"]
+                                                <br /><FieldHelp>@L["ExternalProviderEnabledForTenantExplanation"]</FieldHelp>
+                                            </Check>
+                                        </Field>
+                                        if (provider.Enabled)
+                                        {
+                                            foreach (var property in provider.Properties)
+                                            {
+                                                <Field>
+                                                    <FieldLabel>
+                                                        @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}:{property.Name}", property.Name)
+                                                    </FieldLabel>
+                                                    <TextEdit @bind-Text="@property.Value" />
+                                                </Field>
+                                            }
+
+                                            foreach (var property in provider.SecretProperties)
+                                            {
+                                                <Field>
+                                                    <FieldLabel>
+                                                        @ExternalLoginProviderLocalizationHelper.Localize(defaultLocalizer, $"ExternalProvider:{provider.Name}:{property.Name}", property.Name)
+                                                    </FieldLabel>
+                                                    <TextEdit Placeholder="@L["EnterAValueToUpdateSecret"]" Role="TextRole.Password" @bind-Text="@property.Value" />
+                                                </Field>
+                                            }
+                                        }
+                                    }
+                                }
+
+                                <hr class="my-4" />
+
+                                <Field>
+                                    <SubmitButton Form="AccountExternalProviderSettingsEditForm" Clicked="@UpdateExternalProviderSettings" />
+                                </Field>
+                            </Form>
+                        </TabPanel>
+                    }
+                    @if (Settings.AccountIdleSettings != null)
+                    {
+                        <TabPanel Name="IdleSessionTimeout">
+                            <Form id="IdleSessionTimeoutEditForm">
+                                <Row>
+                                    <Column ColumnSize="ColumnSize.Is12.OnDesktop">
+                                        <Div>
+                                            <h4>@L["IdleSessionTimeout"]</h4>
+                                            <p>@L["IdleSessionTimeoutInfo"]</p>
+                                            <a href="https://abp.io/docs/latest/modules/account/idle-session-timeout" target="_blank">@L["LearnMoreAboutIdleSessionTimeout"]</a>
+                                            <Div class="mt-3">
+                                                <Field>
+                                                    <Check TValue="bool" @bind-Checked="@Settings.AccountIdleSettings.Enabled">
+                                                        @L["IdleSignOutInactiveUserAutomatically"]
+                                                    </Check>
+                                                </Field>
+                                                @if (Settings.AccountIdleSettings.Enabled)
+                                                {
+                                                    <Field Class="input-group">
+                                                        <FieldLabel>@L["IdleTimeoutMinutes"]</FieldLabel>
+                                                        @{
+                                                            var idleTimeoutMinutesDict = new Dictionary<int, string>
+                                                            {
+                                                                { 60, L["OneHour"].Value },
+                                                                { 180, L["ThreeHours"].Value},
+                                                                { 360, L["SixHours"].Value },
+                                                                { 720, L["TwelveHours"].Value },
+                                                                { 1440, L["TwentyFourHours"].Value },
+                                                                { 1, L["CustomIdleTimeoutMinutes"] }
+                                                            };
+                                                            var isCustomIdleTimeoutMinutesSelected = idleTimeoutMinutesDict.All(x => x.Key != Settings.AccountIdleSettings.IdleTimeoutMinutes);
+                                                        }
+                                                        <Column ColumnSize="ColumnSize.Is9">
+                                                            <Select TValue="int" @bind-SelectedValue="@Settings.AccountIdleSettings.IdleTimeoutMinutes" class="form-select form-control me-1">
+                                                                @foreach(var item in idleTimeoutMinutesDict)
+                                                                {
+                                                                    if(item.Key == 1 && isCustomIdleTimeoutMinutesSelected)
+                                                                    {
+                                                                        <SelectItem selected Value="@Settings.AccountIdleSettings.IdleTimeoutMinutes">@item.Value</SelectItem>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <SelectItem Value="@item.Key">@item.Value</SelectItem>
+                                                                    }
+                                                                }
+                                                            </Select>
+                                                        </Column>
+                                                        @if (Settings.AccountIdleSettings.IdleTimeoutMinutes == 1 || isCustomIdleTimeoutMinutesSelected)
+                                                        {
+                                                            <Column ColumnSize="ColumnSize.Is3" Class="ps-1">
+                                                                <NumericEdit TValue="int" @bind-Value="@Settings.AccountIdleSettings.IdleTimeoutMinutes"/>
+                                                            </Column>
+                                                        }
+                                                    </Field>
+                                                }
+                                            </Div>
+                                        </Div>
+                                    </Column>
+                                </Row>
+
+                                <hr class="my-4" />
+
+                                <Field>
+                                    <SubmitButton Form="IdleSessionTimeoutEditForm" Clicked="@UpdateIdleSettings" />
+                                </Field>
+                            </Form>
+                        </TabPanel>
+                    }
+                </Content>
+            </Tabs>
+        </Column>
+    </Row>
+}

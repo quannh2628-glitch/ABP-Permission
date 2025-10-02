@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <TargetFramework>net9.0</TargetFramework>
+    <Version>9.3.4</Version>
+    <CopyLocalLockFileAssemblies>True</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.AuditLogging.Blazor.WebAssembly" Version="9.3.4" />
+    <ProjectReference Include="../../../Volo.Abp.PermissionManagement/src/Volo.Abp.PermissionManagement.Blazor.WebAssembly/Volo.Abp.PermissionManagement.Blazor.WebAssembly.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Volo.Abp.OpenIddict.Pro.Blazor\Volo.Abp.OpenIddict.Pro.Blazor.csproj" />
+    <ProjectReference Include="..\Volo.Abp.OpenIddict.Pro.HttpApi.Client\Volo.Abp.OpenIddict.Pro.HttpApi.Client.csproj" />
+  </ItemGroup>
+</Project>

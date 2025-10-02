@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\common.props" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AbpPermission</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AbpPermission.Domain.Shared\AbpPermission.Domain.Shared.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.FeatureManagement.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Saas.Host.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.AuditLogging.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.LanguageManagement.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.TextTemplateManagement.Application.Contracts" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Gdpr.Application.Contracts" Version="9.3.4" />
+    <ProjectReference Include="../../modules/Volo.Abp.Account.Pro/src/Volo.Abp.Account.Pro.Admin.Application.Contracts/Volo.Abp.Account.Pro.Admin.Application.Contracts.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.Account.Pro/src/Volo.Abp.Account.Pro.Public.Application.Contracts/Volo.Abp.Account.Pro.Public.Application.Contracts.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.Identity.Pro/src/Volo.Abp.Identity.Pro.Application.Contracts/Volo.Abp.Identity.Pro.Application.Contracts.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.OpenIddict.Pro/src/Volo.Abp.OpenIddict.Pro.Application.Contracts/Volo.Abp.OpenIddict.Pro.Application.Contracts.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.PermissionManagement/src/Volo.Abp.PermissionManagement.Application.Contracts/Volo.Abp.PermissionManagement.Application.Contracts.csproj" />
+  </ItemGroup>
+</Project>

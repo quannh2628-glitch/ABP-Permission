@@ -1,0 +1,11 @@
+<abp-page [title]="'AbpOpenIddict::Scopes' | abpLocalization" [toolbar]="data.items">
+  <div id="wrapper">
+    <abp-advanced-entity-filters localizationSourceName="AbpOpenIddict" [list]="list" />
+
+    <div class="card">
+      <abp-extensible-table [data]="data.items" [recordsTotal]="data.totalCount" [list]="list" />
+    </div>
+  </div>
+</abp-page>
+
+<abp-scope-form-modal [selected]="selected" (saved)="onSaved()" />

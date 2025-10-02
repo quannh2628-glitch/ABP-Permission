@@ -1,0 +1,13 @@
+{
+  "modules": {
+    "Volo.Abp.Identity.Pro": {
+      "path": "Volo.Abp.Identity.Pro.abpmdl"
+    }
+  },
+  "id": "0572e23c-1ae8-4719-83e9-bb31d9f48ef6",
+  "runProfiles": {
+    "default": {
+      "path": "app/Volo.Abp.Identity.Pro.DemoApp/default.abprun.json"
+    }
+  }
+}

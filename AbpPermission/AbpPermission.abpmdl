@@ -1,0 +1,128 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXTheme": {
+      "version": "4.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.TextTemplateManagement": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Abp.OpenIddict.Pro": {
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00",
+      "path": "modules/Volo.Abp.OpenIddict.Pro/Volo.Abp.OpenIddict.Pro.abpmdl"
+    },
+    "Volo.Abp.Gdpr": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Abp.AuditLogging.Pro": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Saas": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Abp.Identity.Pro": {
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00",
+      "path": "modules/Volo.Abp.Identity.Pro/Volo.Abp.Identity.Pro.abpmdl"
+    },
+    "Volo.Abp.Account.Pro": {
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00",
+      "path": "modules/Volo.Abp.Account.Pro/Volo.Abp.Account.Pro.abpmdl"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00",
+      "path": "modules/Volo.Abp.PermissionManagement/Volo.Abp.PermissionManagement.abpmdl"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.3.4",
+      "isInstalled": true,
+      "creationTime": "10/02/2025 02:51:44 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "AbpPermission.Application": {
+      "path": "src/AbpPermission.Application/AbpPermission.Application.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.Application.Tests": {
+      "path": "test/AbpPermission.Application.Tests/AbpPermission.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "AbpPermission.Domain.Shared": {
+      "path": "src/AbpPermission.Domain.Shared/AbpPermission.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.Application.Contracts": {
+      "path": "src/AbpPermission.Application.Contracts/AbpPermission.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.HttpApi": {
+      "path": "src/AbpPermission.HttpApi/AbpPermission.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.HttpApi.Client": {
+      "path": "src/AbpPermission.HttpApi.Client/AbpPermission.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.EntityFrameworkCore.Tests": {
+      "path": "test/AbpPermission.EntityFrameworkCore.Tests/AbpPermission.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "AbpPermission.EntityFrameworkCore": {
+      "path": "src/AbpPermission.EntityFrameworkCore/AbpPermission.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.TestBase": {
+      "path": "test/AbpPermission.TestBase/AbpPermission.TestBase.abppkg",
+      "folder": "test"
+    },
+    "AbpPermission.Domain.Tests": {
+      "path": "test/AbpPermission.Domain.Tests/AbpPermission.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "AbpPermission.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/AbpPermission.HttpApi.Client.ConsoleTestApp/AbpPermission.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "AbpPermission.DbMigrator": {
+      "path": "src/AbpPermission.DbMigrator/AbpPermission.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.HttpApi.Host": {
+      "path": "src/AbpPermission.HttpApi.Host/AbpPermission.HttpApi.Host.abppkg",
+      "folder": "src"
+    },
+    "AbpPermission.Domain": {
+      "path": "src/AbpPermission.Domain/AbpPermission.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

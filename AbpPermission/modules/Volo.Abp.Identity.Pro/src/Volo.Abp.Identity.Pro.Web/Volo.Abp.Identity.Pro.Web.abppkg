@@ -1,0 +1,19 @@
+{
+  "role": "lib.mvc",
+  "npmDependencies": {
+    "@volo/identity": {
+      "version": ""
+    }
+  },
+  "proxies": {
+    "Javascript": {
+      "Volo.Abp.Identity.Pro.DemoApp-identity": {
+        "applicationName": "Volo.Abp.Identity.Pro.DemoApp",
+        "module": "identity",
+        "url": "https://localhost:54195",
+        "output": "wwwroot/client-proxies/",
+        "serviceType": "application"
+      }
+    }
+  }
+}

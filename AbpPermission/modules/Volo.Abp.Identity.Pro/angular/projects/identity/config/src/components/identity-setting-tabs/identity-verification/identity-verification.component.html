@@ -1,0 +1,85 @@
+@if (identityVerificationForm) {
+  <form
+    id="identityVerificationForm"
+    [formGroup]="identityVerificationForm"
+    (ngSubmit)="submit()"
+    validateOnSubmit
+  >
+    <h4>{{ 'AbpIdentity::SignInSettings' | abpLocalization }}</h4>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="SignIn_RequireConfirmedEmail"
+        name="SignIn.RequireConfirmedEmail"
+        class="form-check-input"
+        formControlName="requireConfirmedEmail"
+      /><label class="form-check-label" for="SignIn_RequireConfirmedEmail">{{
+        'AbpIdentity::DisplayName:Abp.Identity.SignIn.RequireConfirmedEmail' | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.SignIn.RequireConfirmedEmail' | abpLocalization
+      }}</small>
+    </div>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="SignIn_RequireEmailVerificationToRegister"
+        name="SignIn.RequireEmailVerificationToRegister"
+        class="form-check-input"
+        formControlName="requireEmailVerificationToRegister"
+      /><label class="form-check-label" for="SignIn_RequireEmailVerificationToRegister">{{
+        'AbpIdentity::DisplayName:Abp.Identity.SignIn.RequireEmailVerificationToRegister'
+          | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.SignIn.RequireEmailVerificationToRegister'
+          | abpLocalization
+      }}</small>
+    </div>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="SignIn_EnablePhoneNumberConfirmation"
+        name="SignIn.EnablePhoneNumberConfirmation"
+        class="form-check-input"
+        formControlName="enablePhoneNumberConfirmation"
+      /><label class="form-check-label" for="SignIn_EnablePhoneNumberConfirmation">{{
+        'AbpIdentity::DisplayName:Abp.Identity.SignIn.EnablePhoneNumberConfirmation'
+          | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.SignIn.EnablePhoneNumberConfirmation'
+          | abpLocalization
+      }}</small>
+    </div>
+    <div class="form-check mb-2">
+      <input
+        type="checkbox"
+        id="SignIn_RequireConfirmedPhoneNumber"
+        name="SignIn.RequireConfirmedPhoneNumber"
+        class="form-check-input"
+        formControlName="requireConfirmedPhoneNumber"
+      /><label class="form-check-label" for="SignIn_RequireConfirmedPhoneNumber">{{
+        'AbpIdentity::DisplayName:Abp.Identity.SignIn.RequireConfirmedPhoneNumber' | abpLocalization
+      }}</label>
+      <br />
+      <small class="form-text text-muted">{{
+        'AbpIdentity::Description:Abp.Identity.SignIn.RequireConfirmedPhoneNumber' | abpLocalization
+      }}</small>
+    </div>
+    <hr />
+    <div>
+      <abp-button
+        iconClass="fa fa-save"
+        [loading]="loading"
+        buttonType="submit"
+        [disabled]="form?.invalid"
+      >
+        {{ 'AbpUi::Save' | abpLocalization }}
+      </abp-button>
+    </div>
+  </form>
+}

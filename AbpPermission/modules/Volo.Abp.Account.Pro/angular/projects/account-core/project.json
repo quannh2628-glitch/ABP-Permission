@@ -1,0 +1,34 @@
+{
+  "name": "account-core",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/account-core/src",
+  "prefix": "abp",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/packages/account-core"],
+      "options": {
+        "tsConfig": "packages/account-core/tsconfig.lib.json",
+        "project": "packages/account-core/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "packages/account-core/tsconfig.lib.prod.json"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"]
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/packages/account-core"],
+      "options": {
+        "jestConfig": "packages/account-core/jest.config.ts"
+      }
+    }
+  },
+  "tags": []
+}

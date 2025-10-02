@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\common.props" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AbpPermission</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AbpPermission.Application.Contracts\AbpPermission.Application.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.FeatureManagement.HttpApi.Client" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.SettingManagement.HttpApi.Client" Version="9.3.4" />
+    <ProjectReference Include="../../modules/Volo.Abp.PermissionManagement/src/Volo.Abp.PermissionManagement.HttpApi.Client/Volo.Abp.PermissionManagement.HttpApi.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Volo.Saas.Host.HttpApi.Client" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.AuditLogging.HttpApi.Client" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.LanguageManagement.HttpApi.Client" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.TextTemplateManagement.HttpApi.Client" Version="9.3.4" />
+    <PackageReference Include="Volo.Abp.Gdpr.HttpApi.Client" Version="9.3.4" />
+    <ProjectReference Include="../../modules/Volo.Abp.Account.Pro/src/Volo.Abp.Account.Pro.Admin.HttpApi.Client/Volo.Abp.Account.Pro.Admin.HttpApi.Client.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.Account.Pro/src/Volo.Abp.Account.Pro.Public.HttpApi.Client/Volo.Abp.Account.Pro.Public.HttpApi.Client.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.Identity.Pro/src/Volo.Abp.Identity.Pro.HttpApi.Client/Volo.Abp.Identity.Pro.HttpApi.Client.csproj" />
+    <ProjectReference Include="../../modules/Volo.Abp.OpenIddict.Pro/src/Volo.Abp.OpenIddict.Pro.HttpApi.Client/Volo.Abp.OpenIddict.Pro.HttpApi.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="**\*generate-proxy.json" />
+    <Content Remove="**\*generate-proxy.json" />
+  </ItemGroup>
+</Project>

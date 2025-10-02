@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-{{ .Chart.Name }}-configmap
+data:
+  dynamic-env.json: |-
+    {
+        "production": "true",
+        "application": {
+            "baseUrl": "{{ include "abppermission.hosts.angular" . }}",
+            "name": "AbpPermission",
+            "logoUrl": ""
+        },
+        "oAuthConfig": {
+            "issuer": "{{ include "abppermission.hosts.httpapi" . }}",
+            "redirectUri": "{{ include "abppermission.hosts.angular" . }}",
+            "requireHttps": "true",
+            "clientId": "AbpPermission_App",
+            "responseType": "code",
+            "scope": "offline_access AbpPermission",
+            "strictDiscoveryDocumentValidation": false,
+            "skipIssuerCheck": true
+        },
+        "apis": {
+            "default": {
+                "url": "{{ include "abppermission.hosts.httpapi" . }}",
+                "rootNamespace": "AbpPermission"
+            }
+        }
+    }
